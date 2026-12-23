@@ -247,7 +247,7 @@ Returns a JSON array containing application records.
 **HTTP Method:** GET
 
 ```text
-http://localhost:8080/api/v1/apps/1
+http://localhost:8080/api/v1/apps/{id}
 ```
 
 **Expected Response**
@@ -264,12 +264,12 @@ If the requested application does not exist:
 
 ---
 
-### 4. Update Application
+### 3. Update Application
 
 **HTTP Method:** PUT
 
 ```text
-http://localhost:8080/api/v1/apps/1
+http://localhost:8080/api/v1/apps/{id}
 ```
 
 **Request Body**
@@ -290,12 +290,12 @@ http://localhost:8080/api/v1/apps/1
 
 ---
 
-### 5. Delete Application
+### 4. Delete Application
 
 **HTTP Method:** DELETE
 
 ```text
-http://localhost:8080/api/v1/apps/1
+http://localhost:8080/api/v1/apps/{id}
 ```
 
 **Expected Response**
@@ -317,75 +317,53 @@ original sample project and illustrate the CRUD workflow.
 ### ➕ Create Application
 
 <p align="center">
-  <img src="spring-boot-crud-rest-main/spring-boot-crud-rest-main/spring-boot-crud-rest-main/assets/createNewApp.jpg" width="850" alt="Create application using Postman"/>
+  <img src="assets/createNewApp.jpg" width="850" alt="Create application using Postman"/>
 </p>
 
 ### 📋 Retrieve All Applications
 
 <p align="center">
-  <img src="spring-boot-crud-rest-main/spring-boot-crud-rest-main/spring-boot-crud-rest-main/assets/getAllApps.jpg" width="850" alt="Retrieve all applications"/>
+  <img src="assets/getAllApps.jpg" width="850" alt="Retrieve all applications"/>
 </p>
 
 ### 🔍 Retrieve Application by ID
 
 <p align="center">
-  <img src="spring-boot-crud-rest-main/spring-boot-crud-rest-main/spring-boot-crud-rest-main/assets/getAppById.jpg" width="850" alt="Retrieve application by ID"/>
+  <img src="assets/getAppById.jpg" width="850" alt="Retrieve application by ID"/>
 </p>
 
 ### ✏️ Update Application
 
 <p align="center">
-  <img src="spring-boot-crud-rest-main/spring-boot-crud-rest-main/spring-boot-crud-rest-main/assets/updateApp.jpg" width="850" alt="Update application"/>
+  <img src="assets/updateApp.jpg" width="850" alt="Update application"/>
 </p>
 
 ### 🗑️ Delete Application
 
 <p align="center">
-  <img src="spring-boot-crud-rest-main/spring-boot-crud-rest-main/spring-boot-crud-rest-main/assets/deleteApp.jpg" width="850" alt="Delete application"/>
+  <img src="assets/deleteApp.jpg" width="850" alt="Delete application"/>
 </p>
 
 ### ⚠️ Application Not Found
 
 <p align="center">
-  <img src="spring-boot-crud-rest-main/spring-boot-crud-rest-main/spring-boot-crud-rest-main/assets/getAppById404.jpg" width="850" alt="404 Not Found response"/>
+  <img src="assets/getAppById404.jpg" width="850" alt="404 Not Found response"/>
 </p>
 
 ---
 
 ## 📂 Project Structure
 
-The following structure represents the main Maven application
-directory containing `pom.xml`.
-
-```text
-spring-boot-crud-rest-main/
-│
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/
-│   │   │       └── example/
-│   │   │           └── davidarchanjo/
-│   │   │               ├── application/
-│   │   │               ├── builder/
-│   │   │               ├── config/
-│   │   │               ├── controller/
-│   │   │               ├── exception/
-│   │   │               ├── model/
-│   │   │               ├── repository/
-│   │   │               └── service/
-│   │   │                   └── impl/
-│   │   │
-│   │   └── resources/
-│   │       └── application.yml
-│   │
-│   └── test/
-│       └── java/
-│
-├── assets/
-├── pom.xml
-└── README.md
-```
+| Location | Purpose |
+|---|---|
+| [pom.xml](pom.xml) | Maven build configuration |
+| [Application source](src/main/java/br/com/example/davidarchanjo/) | Controllers, services, repositories and models |
+| [application.yml](src/main/resources/application.yml) | Spring settings |
+| [Tests](src/test/java/br/com/example/davidarchanjo/) | Controller and integration tests |
+| [Assets](assets/) | Original sample screenshots |
+| [Source notes](docs/structure.md) | Differences between the two service implementations |
+| [Original walkthrough](docs/original-walkthrough.md) | Original sample documentation |
+| [Postman collection](Apps.postman_collection.json) | Seven requests for a disposable local instance |
 
 ### Important Components
 
@@ -464,31 +442,25 @@ git clone https://github.com/marellasiva/spring-boot-crud-operation.git
 cd spring-boot-crud-operation
 ```
 
-### 3. Navigate to the Maven Project
-
-```bash
-cd spring-boot-crud-rest-main/spring-boot-crud-rest-main/spring-boot-crud-rest-main
-```
-
-### 4. Verify Java Installation
+### 3. Verify Java Installation
 
 ```bash
 java -version
 ```
 
-### 5. Verify Maven Installation
+### 4. Verify Maven Installation
 
 ```bash
 mvn -version
 ```
 
-### 6. Build the Project
+### 5. Build the Project
 
 ```bash
 mvn clean install
 ```
 
-### 7. Run the Application
+### 6. Run the Application
 
 ```bash
 mvn spring-boot:run
@@ -537,6 +509,9 @@ verified locally.
 ---
 
 ## 📬 API Testing with Postman
+
+Import [Apps.postman_collection.json](Apps.postman_collection.json) into Postman and run it in order on a fresh local instance with no environment selected. It reads the new ID from the Location header, checks the update, deletes the demo record and checks for a 404 response. For manual requests, replace the example ID with the ID returned for your own test record.
+
 
 1. Start the Spring Boot application.
 2. Open Postman.
